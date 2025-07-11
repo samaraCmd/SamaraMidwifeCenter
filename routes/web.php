@@ -8,6 +8,11 @@ use App\Http\Controllers\JournalEntryController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\UnitController;
+use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\SiswaController;
+use App\Http\Controllers\SupplierController;
+
+
 
 Route::get('/', function () {
     return view('frontend');
@@ -27,6 +32,9 @@ Route::middleware([
 Route::middleware(['auth'])->group(function () {
     Route::resource('accounts', AccountController::class);
     Route::resource('journals', JournalEntryController::class);
+    Route::resource('produk', ProdukController::class);
+    Route::resource('supplier', SupplierController::class);
+    Route::resource('siswa', SiswaController::class);
     Route::post('transaksi/reset', [JournalEntryController::class,'reset_transaksi'])->name('transaksi.reset');
     
     Route::get('laporan/jurnal-umum', [ReportController::class, 'jurnalUmum'])->name('laporan.jurnal-umum');

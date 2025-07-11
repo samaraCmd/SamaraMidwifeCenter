@@ -109,6 +109,18 @@
                             <li><a class="dropdown-item" href="{{ route('units.index') }}">Unit / Departemen</a></li>
                         </ul>
                     </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="menuMaster" data-bs-toggle="dropdown">
+                            Data Akademik Sekolah
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ route('siswa.index') }}">Daftar Siswa</a></li>
+                            <li><a class="dropdown-item" href="{{ route('periode-akuntansi.index') }}">Daftar Guru</a></li>
+                            <li><a class="dropdown-item" href="{{ route('units.index') }}">Jadwal Guru</a></li>
+                            <li><a class="dropdown-item" href="{{ route('produk.index') }}">Daftar Produk</a></li>
+                            <li><a class="dropdown-item" href="{{ route('supplier.index') }}">Daftar Supplier</a></li>
+                        </ul>
+                    </li>
 
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="menuLaporan" data-bs-toggle="dropdown">
@@ -171,11 +183,11 @@
     @if (!trim($__env->yieldContent('content')))
         <section class="hero-section">
             <div class="container">
-                <h1 class="animate__animated animate__fadeInDown">Aplikasi Akuntansi Modern</h1>
-                <p class="lead animate__animated animate__fadeInUp">
+                <h1 class="animate_animated animate_fadeInDown">Aplikasi Akuntansi Modern</h1>
+                <p class="lead animate_animated animate_fadeInUp">
                     Kelola semua aspek keuangan bisnis Anda dengan mudah, akurat, dan efisien.
                 </p>
-                <div class="mt-4 animate__animated animate__fadeInUp animate__delay-1s">
+                <div class="mt-4 animate_animated animatefadeInUp animate_delay-1s">
                     @auth
                         <a href="{{ url('/dashboard') }}" class="btn btn-light me-3">
                             <i class="bi bi-speedometer2 me-2"></i> Pergi ke Dashboard
