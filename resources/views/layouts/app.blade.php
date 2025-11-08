@@ -2,244 +2,246 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>@yield('title', 'Akuntansi - Kelola Keuangan Anda')</title>
+    <title>@yield('title', 'Dashboard Pasien - Konsultasi Kebidanan Online')</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    {{-- Bootstrap & Icons --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    {{-- Google Font --}}
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
-        /* CSS Tambahan untuk Tampilan Awal yang Elegan */
-        .hero-section {
-            background: linear-gradient(to right, #dc3545, #8a0c1a); /* Gradient dari merah gelap ke merah tua */
-            color: white;
-            padding: 100px 0;
-            text-align: center;
-            min-height: calc(100vh - 56px); /* Menyesuaikan tinggi agar mengisi viewport, dikurangi tinggi navbar */
+        body {
+            background-color: #fff5f7;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* === NAVBAR === */
+        .navbar {
+            background: linear-gradient(135deg, #e83e8c, #ad1457);
+            box-shadow: 0 4px 10px rgba(173, 20, 87, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
             display: flex;
             align-items: center;
-            justify-content: center;
+            font-size: 1.3rem;
         }
 
-        .hero-section h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 20px;
+        .navbar-brand i {
+            font-size: 1.6rem;
+            margin-right: 10px;
+            color: #fff;
         }
 
-        .hero-section .lead {
-            font-size: 1.5rem;
-            margin-bottom: 40px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .hero-section .btn {
-            font-size: 1.2rem;
-            padding: 15px 30px;
-            border-radius: 50px; /* Tombol lebih membulat */
+        .navbar-nav .nav-link {
             transition: all 0.3s ease;
         }
 
-        .hero-section .btn-light {
-            background-color: white;
-            color: #dc3545; /* Teks merah pada tombol putih */
-            border: 2px solid white;
+        .navbar-nav .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            transform: translateY(-1px);
         }
 
-        .hero-section .btn-light:hover {
-            background-color: transparent;
-            color: white;
-            border-color: white;
+        /* Wave bawah navbar */
+        .navbar-wave {
+            position: relative;
+            width: 100%;
+            height: 60px;
+            margin-top: -10px;
+            background: url('https://svgshare.com/i/14mP.svg') no-repeat center bottom;
+            background-size: cover;
         }
 
-        .hero-section .btn-outline-light {
-            color: white;
-            border: 2px solid white;
-        }
-
-        .hero-section .btn-outline-light:hover {
-            background-color: white;
-            color: #dc3545; /* Teks merah pada hover */
-        }
-
-        /* Penyesuaian jika ada footer */
-        body {
-            display: flex;
-            flex-direction: column;
+        /* === SIDEBAR === */
+        .sidebar {
+            background: white;
+            border-right: 1px solid #eee;
             min-height: 100vh;
+            padding-top: 30px;
         }
-        .container.mt-4 {
-            flex-grow: 1; /* Konten utama mengisi ruang yang tersisa */
+
+        .sidebar a {
+            display: block;
+            color: #ad1457;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 12px 25px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #ffe4ef;
+            border-left: 4px solid #e83e8c;
+            color: #e83e8c;
+        }
+
+        /* === DASHBOARD === */
+        .dashboard-content {
+            padding: 30px;
+            background: #fff5f7;
+        }
+
+        .dashboard-content h2 {
+            font-weight: 600;
+            color: #ad1457;
+            margin-bottom: 25px;
+        }
+
+        /* === HERO SECTION === */
+        .hero-section {
+            background: linear-gradient(to right, #e83e8c, #ad1457);
+            color: white;
+            padding: 100px 0 120px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: url('https://svgshare.com/i/14n3.svg') no-repeat center bottom;
+            background-size: cover;
+        }
+
+        footer {
+            background: #ad1457;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: auto;
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                min-height: auto;
+                border-right: none;
+            }
         }
     </style>
 
     @stack('styles')
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
-        <div class="container">
-            <a class="navbar-brand" href="{{ url('/dashboard') }}">Akuntansi</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-                <span class="navbar-toggler-icon"></span>
-            </button>
 
-            <div class="collapse navbar-collapse" id="mainNavbar">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuTransaksi" data-bs-toggle="dropdown">
-                            Transaksi
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('journals.index') }}">Jurnal Umum</a></li>
-                            <li><a class="dropdown-item" href="{{ route('journals.penyesuaian') }}">Jurnal Penyesuaian</a></li>
-                            <li><a class="dropdown-item" href="{{ route('journals.penutup') }}">Jurnal Penutup</a></li>
-                            <li><a class="dropdown-item" href="{{ route('ledger.index') }}">Buku Besar</a></li>
-                            <li><a class="dropdown-item" href="{{ route('cashbank.index') }}">Kas & Bank</a></li>
-                        </ul>
-                    </li>
+{{-- NAVBAR --}}
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{{ url('/dashboard') }}">
+            <i class="bi bi-heart-pulse-fill"></i> Konsultasi Bidan
+        </a>
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuMaster" data-bs-toggle="dropdown">
-                            Data Master
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('accounts.index') }}">Daftar Akun</a></li>
-                            <li><a class="dropdown-item" href="{{ route('periode-akuntansi.index') }}">Periode Akuntansi</a></li>
-                            <li><a class="dropdown-item" href="{{ route('units.index') }}">Unit / Departemen</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuMaster" data-bs-toggle="dropdown">
-                            Data Akademik Sekolah
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('siswa.index') }}">Daftar Siswa</a></li>
-                            <li><a class="dropdown-item" href="{{ route('periode-akuntansi.index') }}">Daftar Guru</a></li>
-                            <li><a class="dropdown-item" href="{{ route('units.index') }}">Jadwal Guru</a></li>
-                            <li><a class="dropdown-item" href="{{ route('produk.index') }}">Daftar Produk</a></li>
-                            <li><a class="dropdown-item" href="{{ route('supplier.index') }}">Daftar Supplier</a></li>
-                        </ul>
-                    </li>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuLaporan" data-bs-toggle="dropdown">
-                            Laporan
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('laporan.jurnal-umum') }}">Jurnal Umum</a></li>
-                            <li><a class="dropdown-item" href="{{ route('laporan.neraca-saldo') }}">Neraca Saldo</a></li>
-                            <li><a class="dropdown-item" href="{{ route('laporan.laba-rugi') }}">Laba Rugi</a></li>
-                            <li><a class="dropdown-item" href="{{ route('laporan.neraca') }}">Neraca</a></li>
-                            <li><a class="dropdown-item" href="{{ route('laporan.perubahan-modal') }}">Perubahan Modal</a></li>
-                            <li><a class="dropdown-item" href="{{ route('laporan.arus-kas') }}">Arus Kas</a></li>
-                        </ul>
-                    </li>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link text-white" href="{{ url('/dashboard') }}">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="#">Layanan</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="#">Artikel</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="#">Tentang Kami</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="#">Hubungi</a></li>
+            </ul>
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="menuPengaturan" data-bs-toggle="dropdown">
-                            Pengaturan
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Manajemen User</a></li>
-                            <li>
-                                <form action="{{ route('transaksi.reset') }}" method="POST" onsubmit="return confirm('Yakin ingin mengosongkan semua data transaksi? Semua data akan dihapus secara permanen!')">
-                                    @csrf
-                                    <button class="btn btn-danger w-100" type="submit">
-                                        Kosongkan
-                                    </button>
-                                </form>
-                            </li>
-                        </ul>
+            <ul class="navbar-nav ms-auto">
+                @auth
+                    <li class="nav-item">
+                        <span class="nav-link text-white">{{ Auth::user()->name }}</span>
                     </li>
-                </ul>
-
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle text-white" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            {{ Auth::user()->name ?? 'Guest' }}
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                            {{-- Anda bisa menambahkan link terkait user lain di sini jika dibutuhkan --}}
-                            {{-- <li><a class="dropdown-item" href="#">Profile</a></li> --}}
-                            <li><hr class="dropdown-divider"></li>
-                            <li>
-                                <form method="POST" action="{{ route('logout') }}">
-                                    @csrf
-                                    <button class="dropdown-item" type="submit">Logout</button>
-                                </form>
-                            </li>
-                        </ul>
+                    <li class="nav-item">
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-light ms-2">Logout</button>
+                        </form>
                     </li>
-                </ul>
-            </div>
+                @else
+                    <li class="nav-item"><a class="nav-link text-white" href="{{ route('login') }}">Login</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{{ route('register') }}">Daftar</a></li>
+                @endauth
+            </ul>
         </div>
-    </nav>
-<div class="container-fluid p-0"> {{-- Dulu: p-0, sekarang pakai p-4 agar ada ruang --}}
+    </div>
+</nav>
 
-    @yield('content') {{-- Ini adalah placeholder utama untuk konten spesifik halaman anak --}}
+<div class="navbar-wave"></div>
 
-    {{-- Default Home Page Content (Hero Section) --}}
-    @if (!trim($__env->yieldContent('content')))
-        <section class="hero-section">
-            <div class="container">
-                <h1 class="animate_animated animate_fadeInDown">Aplikasi Akuntansi Modern</h1>
-                <p class="lead animate_animated animate_fadeInUp">
-                    Kelola semua aspek keuangan bisnis Anda dengan mudah, akurat, dan efisien.
-                </p>
-                <div class="mt-4 animate_animated animatefadeInUp animate_delay-1s">
-                    @auth
-                        <a href="{{ url('/dashboard') }}" class="btn btn-light me-3">
-                            <i class="bi bi-speedometer2 me-2"></i> Pergi ke Dashboard
-                        </a>
-                    @else
-                        <a href="{{ route('login') }}" class="btn btn-light me-3">
-                            <i class="bi bi-box-arrow-in-right me-2"></i> Login
-                        </a>
-                        <a href="{{ route('register') }}" class="btn btn-outline-light">
-                            <i class="bi bi-person-plus me-2"></i> Daftar Sekarang
-                        </a>
-                    @endauth
-                </div>
-            </div>
-        </section>
-    @endif
+{{-- === Jika User Login === --}}
+@auth
+<div class="container-fluid">
+    <div class="row">
+        {{-- Sidebar --}}
+        <div class="col-lg-3 col-md-4 sidebar">
+            <a href="{{ url('/dashboard') }}" class="{{ request()->is('dashboard') ? 'active' : '' }}">
+                <i class="bi bi-house-door me-2"></i> Beranda
+            </a>
+            <a href="{{ route('konsultasi.index') }}" class="{{ request()->is('konsultasi*') ? 'active' : '' }}">
+                <i class="bi bi-chat-dots me-2"></i> Konsultasi
+            </a>
+            <a href="{{ url('/reservasi') }}" class="{{ request()->is('reservasi*') ? 'active' : '' }}">
+                <i class="bi bi-calendar-check me-2"></i> Jadwal & Reservasi
+            </a>
+            <a href="{{ route('edukasi.index') }}" class="{{ request()->is('edukasi*') ? 'active' : '' }}">
+                <i class="bi bi-book me-2"></i> Edukasi Ibu & Anak
+            </a>
+            <a href="{{ route('profil.index') }}" class="{{ request()->is('profil*') ? 'active' : '' }}">
+                <i class="bi bi-person-circle me-2"></i> Profil Saya
+            </a>
+            <a href="{{ url('/riwayat') }}" class="{{ request()->is('riwayat*') ? 'active' : '' }}">
+                <i class="bi bi-clipboard2-heart me-2"></i> Riwayat Pemeriksaan
+            </a>
+            <a href="{{ route('pembayaran.index') }}" class="{{ request()->is('pembayaran') ? 'active' : '' }}">
+                <i class="bi bi-wallet2 me-2"></i> Pembayaran & Paket
+            </a>
+            <a href="{{ route('bantuan.index') }}" class="{{ request()->is('bantuan') ? 'active' : '' }}">
+                <i class="bi bi-question-circle me-2"></i> Bantuan
+            </a>
+        </div>
 
+        {{-- Konten Utama --}}
+        <div class="col-lg-9 col-md-8 dashboard-content">
+            @yield('content')
+        </div>
+    </div>
 </div>
 
-
-    <div class="container mt-4"> {{-- Pesan flash dan error tetap di container terpisah --}}
-        @if (session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+{{-- === Jika Belum Login === --}}
+@else
+<section class="hero-section">
+    <div class="container">
+        <h1 class="animate__animated animate__fadeInDown">Konsultasi Kebidanan Online</h1>
+        <p class="lead animate__animated animate__fadeInUp">
+            Konsultasikan kesehatan ibu dan buah hati Anda bersama bidan profesional, kapan saja dan di mana saja.
+        </p>
+        <div class="mt-4">
+            <a href="{{ route('login') }}" class="btn btn-light me-2">
+                <i class="bi bi-box-arrow-in-right me-2"></i> Login
+            </a>
+            <a href="{{ route('register') }}" class="btn btn-outline-light">
+                <i class="bi bi-person-plus me-2"></i> Daftar Sekarang
+            </a>
         </div>
-        @endif
-
-        @if (session('error'))
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            {{ session('error') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-        @endif
-
-        @if ($errors->any())
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <strong>Terjadi kesalahan:</strong>
-            <ul class="mb-0">
-                @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-        @endif
-
     </div>
+</section>
+@endauth
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-    @stack('scripts')
+<footer>
+    <p>&copy; {{ date('Y') }} Konsultasi Kebidanan Online. Semua Hak Dilindungi.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+@stack('scripts')
 </body>
 </html>
